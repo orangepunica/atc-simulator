@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATC-Simulator</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>ATC-Simulator</h1>
+        <div class="stats">
+          <span>Punkte <b id="score">0</b></span>
+          <span>Gelandet <b id="landed">0</b></span>
+          <span>Zeit <b id="clock">00:00</b></span>
+          <span>Rekord <b id="best">0</b></span>
+        </div>
+        <div class="tempo" role="group" aria-label="Tempo">
+          <button data-tempo="0" title="Pause (Leertaste)">❚❚</button>
+          <button data-tempo="1">1×</button>
+          <button data-tempo="2">2×</button>
+          <button data-tempo="4" class="active">4×</button>
+          <button data-tempo="8">8×</button>
+        </div>
+      </header>
+
+      <main class="scope">
+        <canvas id="radar" aria-label="Radarschirm"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <h2 id="overlay-title">Willkommen, Lotse!</h2>
+            <p id="overlay-text"></p>
+            <ul class="howto" id="overlay-help">
+              <li>Tippe ein Flugzeug an, um es auszuwählen.</li>
+              <li>Tippe danach irgendwo aufs Radar: Das Flugzeug dreht in diese Richtung.</li>
+              <li>Steuere Höhe und Geschwindigkeit über die Leiste rechts.</li>
+              <li>Bring es auf 3000 bis 5000 ft und unter 45° zur verlängerten Pistenachse, dann gib die Freigabe <b>ILS 27L</b> oder <b>ILS 27R</b>.</li>
+              <li>Halte immer 3 NM oder 1000 ft Abstand. Sonst ist das Spiel vorbei.</li>
+            </ul>
+            <button id="overlay-button" class="primary">Spiel starten</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel">
+        <section class="selected" id="selected">
+          <h2 id="sel-callsign">Kein Flugzeug gewählt</h2>
+          <dl>
+            <dt>Kurs</dt><dd id="sel-heading">–</dd>
+            <dt>Höhe</dt><dd id="sel-altitude">–</dd>
+            <dt>Speed</dt><dd id="sel-speed">–</dd>
+            <dt>Status</dt><dd id="sel-status">–</dd>
+          </dl>
+          <div class="controls">
+            <span>Kurs</span>
+            <button data-cmd="hdg" data-delta="-30">−30</button>
+            <button data-cmd="hdg" data-delta="-10">−10</button>
+            <button data-cmd="hdg" data-delta="10">+10</button>
+            <button data-cmd="hdg" data-delta="30">+30</button>
+            <span>Höhe</span>
+            <button data-cmd="alt" data-delta="-1000" class="wide">▼ 1000</button>
+            <button data-cmd="alt" data-delta="1000" class="wide">▲ 1000</button>
+            <span>Speed</span>
+            <button data-cmd="spd" data-delta="-10" class="wide">− 10 kt</button>
+            <button data-cmd="spd" data-delta="10" class="wide">+ 10 kt</button>
+            <span>Landung</span>
+            <button data-cmd="ils" data-runway="27L" class="wide">ILS 27L</button>
+            <button data-cmd="ils" data-runway="27R" class="wide">ILS 27R</button>
+          </div>
+          <p class="keys">Tasten: ←/→ Kurs, ↑/↓ Höhe, +/− Speed, L/R Landefreigabe, Tab nächstes Flugzeug, Leertaste Pause</p>
+        </section>
+        <section class="radio">
+          <h2>Funk</h2>
+          <ol id="log"></ol>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
